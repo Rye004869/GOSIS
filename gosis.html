@@ -1,0 +1,434 @@
+<style>
+    *{
+    margin:0; padding:0; box-sizing:border-box;
+    }
+  :root{
+    --bg:#050608;
+    --panel:rgba(255,255,255,.06);
+    --panel2:rgba(255,255,255,.04);
+    --stroke:rgba(255,255,255,.10);
+    --text:rgba(255,255,255,.92);
+    --muted:rgba(255,255,255,.68);
+    --muted2:rgba(255,255,255,.55);
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --r:18px;
+    --r2:22px;
+    --max:1120px;
+  }
+
+  /* Reset-ish inside WP */
+  .gosis-wrap *{ box-sizing:border-box; }
+  .gosis-wrap{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue"; color:var(--text); }
+  .gosis-wrap a{ color:inherit; text-decoration:none; }
+  .gosis-wrap{ background: radial-gradient(1200px 700px at 50% -10%, rgba(255,255,255,.12), transparent 55%),
+               radial-gradient(900px 500px at 20% 10%, rgba(132,94,255,.14), transparent 55%),
+               radial-gradient(900px 500px at 80% 10%, rgba(255,0,128,.12), transparent 55%),
+               linear-gradient(#040506, #050608);
+               padding: 0;
+               margin: 0;
+               min-height: 100vh;
+  }
+
+  .gosis-container{ width:min(var(--max), calc(100% - 48px)); margin:0 auto; }
+
+  /* top nav */
+  .gosis-nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(10px);
+    background: linear-gradient(to bottom, rgba(5,6,8,.82), rgba(5,6,8,.62));
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .gosis-nav .bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 0;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .logo{
+    width:34px; height:34px; border-radius: 12px;
+    background: radial-gradient(circle at 30% 30%, #ff4fd8, #7c5cff 55%, #1b1dff 120%);
+    box-shadow: 0 12px 24px rgba(124,92,255,.25);
+  }
+  .brand span{ font-weight:700; letter-spacing:.2px; }
+
+  .navlinks{ display:flex; gap:22px; align-items:center; font-size:14px; color:var(--muted); }
+  .navlinks a{ padding: 8px 10px; border-radius: 12px; }
+  .navlinks a:hover{ background: rgba(255,255,255,.05); color:rgba(255,255,255,.88); }
+
+  .divider{
+    height:1px; background: rgba(255,255,255,.08);
+  }
+
+  /* hero */
+  .hero{ padding: 42px 0 30px; }
+  .pills{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom: 18px; }
+  .pill{
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.04);
+    color: rgba(255,255,255,.78);
+    font-size: 12px;
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 920px){
+    .hero-grid{ grid-template-columns: 1fr; }
+  }
+
+  h1.big{
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.05;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.6px;
+  }
+  .lead{
+    margin: 0 0 18px 0;
+    color: var(--muted);
+    max-width: 62ch;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .btnrow{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 10px; }
+  .btn{
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.06);
+    color: rgba(255,255,255,.88);
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor:pointer;
+    transition: transform .08s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{ background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.14); }
+  .btn:active{ transform: translateY(1px); }
+  .btn.primary{
+    background: rgba(255,255,255,.92);
+    color: #0a0b0e;
+    border-color: rgba(255,255,255,.85);
+  }
+  .btn.primary:hover{ background: rgba(255,255,255,.98); }
+
+  /* cards */
+  .cards3{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 26px;
+  }
+  @media (max-width: 920px){
+    .cards3{ grid-template-columns: 1fr; }
+  }
+  .card{
+    background: linear-gradient(to bottom, rgba(255,255,255,.06), rgba(255,255,255,.04));
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: var(--r2);
+    padding: 18px 18px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  }
+  .card h3{ margin: 0 0 8px 0; font-size: 16px; letter-spacing: -.2px; }
+  .card p{ margin: 0; color: var(--muted2); font-size: 13.5px; line-height: 1.6; }
+
+  /* section */
+  .section{
+    padding: 34px 0 6px;
+  }
+  .section h2{
+    margin: 0 0 8px 0;
+    font-size: 26px;
+    letter-spacing: -.4px;
+  }
+  .section .sub{ margin: 0 0 18px 0; color: var(--muted); font-size: 14px; }
+
+  .grid2{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 920px){
+    .grid2{ grid-template-columns: 1fr; }
+  }
+
+  /* footer */
+  .gosis-footer{
+    border-top: 1px solid rgba(255,255,255,.08);
+    margin-top: 40px;
+    padding: 18px 0 28px;
+    color: rgba(255,255,255,.55);
+    font-size: 12.5px;
+  }
+
+  /* anchor offset (sticky nav) */
+  .anchor{ scroll-margin-top: 92px; }
+
+  /* simple input styling (looks like screenshot) */
+  .formwrap{ margin-top: 18px; }
+  .field{
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.05);
+    color: rgba(255,255,255,.90);
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .field::placeholder{ color: rgba(255,255,255,.38); }
+  .formrow{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .rightbtn{ margin-left:auto; }
+  .mutetxt{ color: rgba(255,255,255,.58); font-size: 13px; margin: 0 0 12px 0; }
+</style>
+
+<div class="gosis-wrap">
+  <div class="gosis-nav">
+    <div class="gosis-container">
+      <div class="bar">
+        <div class="brand">
+          <div class="logo"></div>
+          <span>GOSIS</span>
+        </div>
+        <div class="navlinks">
+          <a href="#product">Product</a>
+          <a href="#driver">Driver</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </div>
+
+  <div class="gosis-container">
+    <!-- HOME -->
+    <section id="home" class="hero anchor">
+      <div class="pills">
+        <div class="pill">Driver perempuan terverifikasi</div>
+        <div class="pill">PIN Pickup</div>
+        <div class="pill">SOS 1 Tap</div>
+        <div class="pill">Share Trip</div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="big">Transportasi online khusus perempuan<br/>— aman, nyaman, sesama perempuan.</h1>
+          <p class="lead">
+            GOSIS fokus pada safety + trust + privacy. Driver dan penumpang perempuan, verifikasi ketat,
+            serta fitur keselamatan yang gampang diakses saat dibutuhkan.
+          </p>
+
+          <div class="btnrow">
+            <a class="btn primary" href="#product">Download App</a>
+            <a class="btn" href="#daftar">Daftar Jadi Driver</a>
+          </div>
+
+          <div class="cards3">
+            <div class="card">
+              <h3>Sesama Perempuan</h3>
+              <p>Penumpang &amp; driver perempuan. Cocok buat perjalanan malam, shift kerja, atau pulang kampus.</p>
+            </div>
+            <div class="card">
+              <h3>Privasi Terjaga</h3>
+              <p>Call &amp; chat masked, nama bisa disamarkan, dan data sensitif diminimalkan di tampilan.</p>
+            </div>
+            <div class="card">
+              <h3>Trust by Design</h3>
+              <p>Badge verifikasi jelas, PIN pickup, dan laporan cepat dengan follow-up ticket.</p>
+            </div>
+          </div>
+        </div>
+
+        <div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Safety Center</h2>
+      <p class="sub">Fitur keselamatan yang “nempel” di layar — bukan disembunyiin di menu.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>SOS 1 Tap (press &amp; hold)</h3>
+          <p>Tekan 2 detik biar gak kepencet. Kirim lokasi real-time + hubungi kontak darurat.</p>
+        </div>
+        <div class="card">
+          <h3>PIN Pickup</h3>
+          <p>Trip tidak bisa dimulai sebelum driver input PIN. Anti salah naik &amp; anti impostor.</p>
+        </div>
+        <div class="card">
+          <h3>Share Trip Otomatis</h3>
+          <p>Auto-share ke keluarga/teman setiap kali kamu naik. Tinggal set sekali.</p>
+        </div>
+        <div class="card">
+          <h3>Safety Check (anomali trip)</h3>
+          <p>Pop-up “Kamu aman?” kalau rute nyeleneh/berhenti lama/sinyal hilang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section id="product" class="section anchor">
+      <h2>Produk GOSIS</h2>
+      <p class="sub">Pilihan layanan yang safety-first untuk perempuan.</p>
+
+      <div class="cards3">
+        <div class="card">
+          <h3>GOSIS Ride</h3>
+          <p>Motor/mobil khusus perempuan dengan driver terverifikasi.</p>
+        </div>
+        <div class="card">
+          <h3>Women+ (Premium)</h3>
+          <p>Extra safety: PIN pickup wajib + auto share trip.</p>
+        </div>
+        <div class="card">
+          <h3>Safety Center</h3>
+          <p>SOS, share trip, safety check, report cepat.</p>
+        </div>
+      </div>
+
+      <div class="btnrow" style="margin-top:16px;">
+        <a class="btn" href="#home">Kembali ke Home</a>
+        <a class="btn primary" href="#driver">Lihat Info Driver</a>
+      </div>
+    </section>
+
+    <!-- DRIVER -->
+    <section id="driver" class="section anchor">
+      <h2>Jadi Driver GOSIS</h2>
+      <p class="sub">Khusus perempuan. Aman, fleksibel, dan terverifikasi.</p>
+
+      <div class="btnrow" style="margin-top:10px;">
+        <a class="btn primary" href="#daftar">Daftar Sekarang</a>
+      </div>
+
+      <div style="margin-top:18px;">
+        <p class="mutetxt"><strong>Driver Terdaftar (Demo)</strong><br/>Data dibaca dari localStorage (simulasi).</p>
+        <div class="card" style="max-width:520px;">
+          <h3 style="margin-bottom:10px;">Gracia Ruby</h3>
+          <p style="color:rgba(255,255,255,.70); font-size:13.5px; line-height:1.75; margin:0;">
+            HP: 085259624545<br/>
+            Kota: Medan<br/>
+            ID: 1766423730315
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section anchor">
+      <h2>FAQ</h2>
+      <p class="sub">Pertanyaan yang biasanya ditanyain user.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Apakah benar 100% driver perempuan?</h3>
+          <p>Untuk demo ini, iya. Di produk nyata, verifikasi identitas + liveness + dokumen akan dipakai.</p>
+        </div>
+        <div class="card">
+          <h3>Nomor HP saya terlihat oleh driver?</h3>
+          <p>Konsepnya call/chat masked. Di demo belum terhubung backend, tapi UI/flow-nya disiapkan.</p>
+        </div>
+        <div class="card">
+          <h3>Kalau darurat gimana?</h3>
+          <p>Ada tombol SOS, share trip, dan safety check. Ini bagian core dari GOSIS.</p>
+        </div>
+        <div class="card">
+          <h3>PIN Pickup itu apa?</h3>
+          <p>Kode 4 digit sebelum trip mulai, biar anti salah naik &amp; anti impostor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAFTAR -->
+    <section id="daftar" class="section anchor">
+      <h2>Daftar Jadi Driver GOSIS</h2>
+      <p class="sub">(Demo) Data tersimpan di browser via localStorage.</p>
+
+      <div class="formwrap" style="max-width:720px;">
+        <div class="formrow">
+          <a class="btn" href="#driver">Kembali</a>
+          <button class="btn rightbtn" type="button" onclick="tryClear()">Clear Data</button>
+        </div>
+
+        <div style="height:10px;"></div>
+
+        <input id="nm" class="field" placeholder="Nama lengkap" />
+        <input id="hp" class="field" placeholder="Nomor HP" />
+        <input id="kt" class="field" placeholder="Kota domisili" />
+        <button class="btn primary" style="width:100%; padding:14px 18px;" type="button" onclick="trySave()">Daftar Sekarang</button>
+
+        <div style="height:14px;"></div>
+
+        <p class="mutetxt"><strong>Driver Terdaftar (Demo)</strong><br/>
+          Ini hanya simulasi. Refresh pun data masih ada (selama localStorage belum dihapus).
+        </p>
+
+        <div id="list" class="card" style="max-width:520px;">
+          <p style="margin:0; color:rgba(255,255,255,.62);">Belum ada driver terdaftar.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="gosis-footer">
+      © 2025 GOSIS — safety-first transport khusus perempuan
+    </div>
+  </div>
+</div>
+
+<script>
+  // NOTE: WordPress.com (gratis) sering blok <script>. Kalau kehapus, ini cuma bikin tampilan tetap oke.
+  function render(){
+    try{
+      const el = document.getElementById('list');
+      const raw = localStorage.getItem('gosis_driver_demo');
+      if(!raw){
+        el.innerHTML = '<p style="margin:0; color:rgba(255,255,255,.62);">Belum ada driver terdaftar.</p>';
+        return;
+      }
+      const d = JSON.parse(raw);
+      el.innerHTML =
+        '<h3 style="margin:0 0 10px 0;">' + (d.name||'-') + '</h3>' +
+        '<p style="color:rgba(255,255,255,.70); font-size:13.5px; line-height:1.75; margin:0;">' +
+        'HP: ' + (d.phone||'-') + '<br/>' +
+        'Kota: ' + (d.city||'-') + '<br/>' +
+        'ID: ' + (d.id||'-') +
+        '</p>';
+    }catch(e){}
+  }
+
+  function trySave(){
+    try{
+      const d = {
+        name: (document.getElementById('nm').value||'').trim(),
+        phone: (document.getElementById('hp').value||'').trim(),
+        city: (document.getElementById('kt').value||'').trim(),
+        id: Date.now()
+      };
+      localStorage.setItem('gosis_driver_demo', JSON.stringify(d));
+      render();
+      alert('Tersimpan (demo).');
+    }catch(e){
+      alert('Di WP.com gratis, JavaScript bisa dibatasi. Tampilan tetap aman.');
+    }
+  }
+
+  function tryClear(){
+    try{
+      localStorage.removeItem('gosis_driver_demo');
+      render();
+      alert('Data dihapus (demo).');
+    }catch(e){
+      alert('JavaScript dibatasi. Jika butuh, cukup tampilannya saja.');
+    }
+  }
+
+  render();
+</script>
